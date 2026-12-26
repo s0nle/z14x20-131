@@ -1,0 +1,4 @@
+# keep sources and data byte-identical (their sha256 is checked by verify_data.py)
+src/** -text
+data/** -text
+grids/** -text

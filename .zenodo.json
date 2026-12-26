@@ -1,0 +1,19 @@
+{
+  "upload_type": "software",
+  "title": "A computer-assisted proof that the Zarankiewicz number z(14,20;3,3) is 131",
+  "description": "This repository contains a computer-assisted proof that no 14×20 matrix of 0s and 1s with 132 ones is free of 3×3 all-ones submatrices. Matrices with 131 ones were already known (A. Norris; J. Amaro), so z(14,20;3,3) = 131. The previous upper bound was 133, from our earlier record. Two complete searches found no matrix with 132 ones. They share some code. A third program, which shares no code with them, has so far been run on a random sample only. The list of starting shapes was checked with separate programs. The repository contains the programs, the written completeness argument and the records of the runs. The proof uses upper bounds by other authors, listed in the README, and relies on the programs being correct: there is no machine-checkable certificate, and no independent person has reviewed it yet.",
+  "creators": [{"name": "Le, Son", "affiliation": "University of California, Santa Cruz"}],
+  "keywords": ["Zarankiewicz problem", "extremal graph theory", "K3,3-free", "combinatorics", "computer-assisted proof"],
+  "license": "mit",
+  "version": "1.0.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25520098", "relation": "continues"},
+    {"identifier": "10.5281/zenodo.22985558", "relation": "references"},
+    {"identifier": "https://github.com/joaoamaro70/zarankiewicz", "relation": "references"},
+    {"identifier": "10.5281/zenodo.24514126", "relation": "references"},
+    {"identifier": "10.5281/zenodo.23637633", "relation": "references"},
+    {"identifier": "arXiv:2608.08154", "relation": "references"},
+    {"identifier": "arXiv:2608.08549", "relation": "references"}
+  ]
+}
