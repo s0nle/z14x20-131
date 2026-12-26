@@ -1,5 +1,7 @@
 # z(14,20;3,3) = 131
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25651439.svg)](https://doi.org/10.5281/zenodo.25651439)
+
 This repository contains a computer-assisted proof that no 14×20 matrix of 0s and 1s with 132 ones is free of 3×3 all-ones submatrices. So z(14,20;3,3) ≤ 131. Matrices with 131 ones were already known, so **z(14,20;3,3) = 131**.
 
 **Status.** Two complete searches found no matrix with 132 ones. They share some code. A third program, which shares no code with them, has so far been run on a random sample only. The proof also uses upper bounds by other authors. No independent person has reviewed it yet. See [What is not claimed](#what-is-not-claimed).
@@ -10,7 +12,7 @@ z(14,20;3,3) is the largest number of 1s in a 14×20 matrix of 0s and 1s with no
 
 ## Prior bounds
 
-- **Lower bound 131.** A. Norris, [Zenodo 22985558](https://doi.org/10.5281/zenodo.22985558) (27 September 2026). A different matrix is in [joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz) (24 October 2026). The matrix of Norris is copied in [grids/](grids/) under its license, CC BY 4.0. **The lower bound is not our result.**
+- **Lower bound 131.** The first matrix that we know of is by B. Borsik, [Z14_20_3_3_131.txt](https://github.com/balazsborsik/Zarankiewicz/blob/main/output/K33/graphs/Z14_20_3_3_131.txt), published in October 2025 with his BSc thesis. Different matrices were found later by A. Norris, [Zenodo 22985558](https://doi.org/10.5281/zenodo.22985558) (27 September 2026), and J. Amaro, [joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz) (24 October 2026). The matrix of Norris is copied in [grids/](grids/) under its license, CC BY 4.0. **The lower bound is not our result.** (Corrected on 26 December 2026: version 1.0.0 did not mention Borsik.)
 - **Upper bound 134** is from [joaoamaro70/zarankiewicz](https://github.com/joaoamaro70/zarankiewicz), and **133** is from our [earlier record](https://doi.org/10.5281/zenodo.25520098).
 
 ## How the proof works
@@ -46,25 +48,25 @@ Deleting a lightest row or column gives new upper bounds for larger sizes. For e
 | 14×22 | 142 | 145 [1] | **143** | 14×21 |
 | 14×23 | 146 | 151 [2] | **149** | 14×22 |
 | 15×20 | 139 | 142 [3] | **140** | 14×20 |
-| 15×21 | 144 | 148 [1] | **146** | 15×20 |
+| 15×21 | 144 | 148 [1] | **146** | 14×21 |
 | 15×22 | 150 | 155 [2] | **152** | 15×21 |
 | 15×23 | 156 | 160 [2] | **158** | 15×22 |
 | 16×20 | 147 | 150 [4] | **149** | 15×20 |
 | 16×21 | 152 | 157 [4] | **155** | 15×21 |
 | 16×22 | 158 | 163 [2] | **162** | 15×22 |
 
-The lower bounds are from the table of [joaoamaro70](https://github.com/joaoamaro70/zarankiewicz). Previous upper bounds: [1] our [earlier record](https://doi.org/10.5281/zenodo.25520098); [2] C. D. Montilva Guillen, https://doi.org/10.5281/zenodo.24692101; [3] S. Iordanis, https://doi.org/10.5281/zenodo.25012034; [4] by the same deletion from z(16,19) ≤ 143, J. Wei, https://doi.org/10.5281/zenodo.24553293. `verify_data.py` checks the arithmetic of the new bounds.
+The lower bounds are by [B. Borsik](https://github.com/balazsborsik/Zarankiewicz) (2025); most were found again later, see the table of [joaoamaro70](https://github.com/joaoamaro70/zarankiewicz). Previous upper bounds: [1] our [earlier record](https://doi.org/10.5281/zenodo.25520098); [2] C. D. Montilva Guillen, https://doi.org/10.5281/zenodo.24692101; [3] S. Iordanis, https://doi.org/10.5281/zenodo.25012034; [4] by the same deletion from z(16,19) ≤ 143, J. Wei, https://doi.org/10.5281/zenodo.24553293. `verify_data.py` checks the arithmetic of the new bounds.
 
 ## What the result depends on
 
 | input | source |
 |---|---|
-| z(14,19) ≤ 128 | S. Iordanis, https://doi.org/10.5281/zenodo.24514126 |
+| z(14,19) ≤ 128 | S. Iordanis, https://doi.org/10.5281/zenodo.24514126; second proof by K. Choi, https://doi.org/10.5281/zenodo.24666330 |
 | z(13,20) ≤ 125 | [joaoamaro70](https://github.com/joaoamaro70/zarankiewicz); re-proved in our [earlier record](https://doi.org/10.5281/zenodo.25520098) from z(13,19) ≤ 120 and z(12,20) ≤ 120 |
 | z(13,19) ≤ 120 | S. Iordanis, same record; also O. Fedorenko, https://doi.org/10.5281/zenodo.23637633 |
 | z(12,20) ≤ 120 | K. Afrasyab, [arXiv:2608.08154](https://arxiv.org/abs/2608.08154); it also follows from z(12,18) ≤ 108, S. Hou, [arXiv:2608.08549](https://arxiv.org/abs/2608.08549) |
 
-As far as we know, these inputs are preprints or deposits, not peer reviewed. For z(14,19) ≤ 128, the author states that the proof files were checked only with a version of `lrat-check` that has a known flaw, and have not been checked again with a strict checker. A complete run of search 3 would remove this input.
+As far as we know, these inputs are preprints or deposits, not peer reviewed. For z(14,19) ≤ 128, S. Iordanis states that the proof files of that record were checked only with a version of `lrat-check` that has a known flaw, and have not been checked again with a strict checker. The proof by K. Choi was checked with a strict checker. A complete run of search 3 would remove this input.
 
 ## How to check it
 

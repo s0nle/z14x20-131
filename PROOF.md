@@ -19,7 +19,7 @@ Order the rows of a valid grid X by weight, heaviest first, ties in any order. T
 
   w ≥ 7,  e + 9w ≥ 132,  e + 63 ≤ 132.  (1)
 
-The searches start from a fixed list of 5,215,764 shapes with 5 rows, `data/start_shapes.s5.gz`. Section 3 shows that **every beginning of every valid grid is on this list**. Section 4 shows that no shape on the list can be completed.
+The searches start from a fixed list of 5,215,764 shapes with 5 rows, `data/start_shapes.s5.gz`. Section 3 shows that **every beginning of every valid grid is on this list**. Section 4 shows that no shape on the list leads to a valid grid.
 
 ## 3. The list is complete
 
@@ -47,13 +47,15 @@ The numbers y come from a floating-point linear program (`hint.c`, which uses `s
 
 This check does not use the column minimum.
 
-## 4. No shape on the list can be completed
+## 4. No shape on the list leads to a valid grid
+
+Searches 1 and 2 show that no shape on the list is the canonical beginning (see search 2 below) of a valid grid. That is enough, because the canonical beginning of a valid grid is on the list. They do not show that a shape has no completion at all: a completion may be skipped if it is found from another shape. Search 3 looks for all completions of a shape.
 
 Three programs search below the shapes. Searches 1 and 2 are complete. Search 3 has so far been run on a random sample only.
 
 ### Search 2: row by row (`src/speed/fast.c`)
 
-This is a faster version of program 1 of our [earlier record](https://doi.org/10.5281/zenodo.25520098), whose PROOF.md gives the argument for the row order, the identical columns, the candidate lists and the counting rules. In short: from a valid grid, remove again and again a row of least weight with the largest key. The key depends only on the shape. The program adds a row only if it is such a removable row, and keeps all ties. So it passes through a copy of every one of these partial grids. The one with 5 rows is a beginning, so it is on the list. New in this version:
+This is a faster version of program 1 of our [earlier record](https://doi.org/10.5281/zenodo.25520098), whose PROOF.md gives the argument for the row order, the identical columns, the candidate lists and the counting rules. In short: from a valid grid, remove again and again a row of least weight with the largest key. The key depends only on the shape. The program adds a row only if it is such a removable row, and keeps all ties. So it passes through a copy of every one of these partial grids. The one with 5 rows, the *canonical beginning* of the grid, is a beginning, so it is on the list. New in this version:
 
 - **Weights.** For each starting shape, numbers y as in section 3 are computed. Rule 1 rejects the shape. Otherwise put cost(x) = λ − v(x) ≥ 0. The costs of the added rows sum to at most B = sλ − (K·R − A). A row is tried only if its cost fits in what is left of B.
 - **Counting rules only for early rows.** They are skipped from 7 rows on. Leaving out a rule cannot lose a grid.
